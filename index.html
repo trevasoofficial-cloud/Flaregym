@@ -1,0 +1,1824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FLARE GYM - Prabhat Road, Pune</title>
+<meta name="description" content="FLARE GYM on Prabhat Road, Pune. Premium strength, conditioning, combat, mobility, and personal training in a bold private-club setting.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --fire: #c96b2c;
+    --ember: #df9448;
+    --gold: #93a0a7;
+    --gold-light: #d8dde2;
+    --ash: #13161a;
+    --smoke: #0c0d10;
+    --char: #090a0c;
+    --bone: #f0ece4;
+    --muted: rgba(240,236,228,0.62);
+    --border: rgba(216,221,226,0.12);
+    --glass: rgba(255,255,255,0.04);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--char);
+    color: var(--bone);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9990;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  }
+
+  ::-webkit-scrollbar { width: 3px; }
+  ::-webkit-scrollbar-track { background: var(--char); }
+  ::-webkit-scrollbar-thumb { background: var(--fire); }
+
+  .cursor, .cursor-ring {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+  }
+  .cursor {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--fire);
+    mix-blend-mode: screen;
+    transition: width 0.2s, height 0.2s, background 0.2s;
+  }
+  .cursor-ring {
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(201,107,44,0.45);
+    border-radius: 50%;
+    transition: all 0.12s ease;
+  }
+
+  .wrap {
+    width: min(calc(100% - 32px), 1260px);
+    margin: 0 auto;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(34px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  .eyebrow, .section-eyebrow-text, .nav-links a, .btn-primary, .btn-ghost, .plan-tag, .program-tag, .trainer-specialty, .footer-col h4, .footer-copy {
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  .section-eyebrow, .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .section-eyebrow-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--fire);
+    flex: none;
+  }
+  .section-eyebrow-text, .eyebrow {
+    font-size: 0.68rem;
+    color: var(--fire);
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 7vw, 6.6rem);
+    line-height: 0.9;
+    letter-spacing: 0.03em;
+  }
+  .section-title .italic {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.16em;
+    color: var(--gold-light);
+  }
+
+  nav {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.6rem 5vw;
+    transition: background 0.35s ease, padding 0.35s ease, border-color 0.35s ease;
+  }
+  nav.scrolled {
+    background: rgba(10,9,8,0.94);
+    backdrop-filter: blur(14px);
+    padding: 1rem 5vw;
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 0.13em;
+    color: var(--bone);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--fire); }
+  .nav-links {
+    display: flex;
+    gap: 2.3rem;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.72rem;
+    transition: color 0.25s ease;
+  }
+  .nav-links a:hover { color: var(--bone); }
+  .nav-cta {
+    background: var(--fire);
+    color: var(--bone);
+    text-decoration: none;
+    font-size: 0.72rem;
+    padding: 0.7rem 1.6rem;
+    clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+    transition: transform 0.2s, background 0.2s;
+  }
+  .nav-cta:hover { background: var(--ember); transform: translateY(-1px); }
+  .menu-btn {
+    display: none;
+    border: 1px solid rgba(255,255,255,0.16);
+    background: rgba(255,255,255,0.03);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    color: var(--bone);
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .menu-btn svg {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+    stroke-width: 2;
+    fill: none;
+    stroke-linecap: round;
+  }
+
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 0 5vw;
+  }
+  canvas#particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .hero-bg-text {
+    position: absolute;
+    bottom: -5vw;
+    left: -1vw;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 31vw;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(201,107,44,0.05);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 940px;
+  }
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.7rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+  .hero-eyebrow-line {
+    width: 40px;
+    height: 1px;
+    background: var(--fire);
+  }
+  .hero-eyebrow-text {
+    font-size: 0.7rem;
+    color: var(--fire);
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 13vw, 13rem);
+    line-height: 0.88;
+    letter-spacing: 0.02em;
+    margin-bottom: 2.2rem;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.4s forwards;
+  }
+  .fire-word {
+    color: var(--fire);
+  }
+  .outline-word {
+    color: transparent;
+    -webkit-text-stroke: 1.6px rgba(241,234,223,0.6);
+  }
+  .hero-sub {
+    max-width: 470px;
+    margin-bottom: 2.8rem;
+    font-size: 1rem;
+    line-height: 1.9;
+    color: var(--muted);
+    opacity: 0;
+    animation: fadeUp 0.9s 0.6s forwards;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 1.8rem;
+    align-items: center;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.8s forwards;
+  }
+  .btn-primary, .btn-dark {
+    display: inline-block;
+    text-decoration: none;
+    font-size: 0.72rem;
+    padding: 1rem 2.2rem;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+  .btn-primary {
+    background: var(--fire);
+    color: var(--bone);
+  }
+  .btn-primary:hover { background: var(--ember); transform: translateY(-2px); }
+  .btn-dark {
+    background: var(--char);
+    color: var(--bone);
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+  .btn-dark:hover { background: var(--ash); transform: translateY(-2px); }
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    text-decoration: none;
+    font-size: 0.72rem;
+    color: var(--bone);
+  }
+  .btn-ghost-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.22);
+    display: grid;
+    place-items: center;
+    transition: border-color 0.25s, background 0.25s;
+  }
+  .btn-ghost:hover { color: var(--fire); }
+  .btn-ghost:hover .btn-ghost-icon { border-color: var(--fire); background: rgba(201,107,44,0.1); }
+
+  .hero-scroll {
+    position: absolute;
+    right: 5vw;
+    bottom: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.55rem;
+    opacity: 0;
+    animation: fadeIn 1s 1.1s forwards;
+  }
+  .hero-scroll-line {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, var(--fire), transparent);
+    animation: scrollPulse 2s infinite;
+  }
+  .hero-scroll-text {
+    font-size: 0.62rem;
+    color: var(--muted);
+    writing-mode: vertical-rl;
+    letter-spacing: 0.3em;
+  }
+
+  .hero-line {
+    margin-top: 1.8rem;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5px;
+    background: var(--border);
+  }
+  .hero-line-card {
+    background: rgba(255,255,255,0.03);
+    padding: 1.05rem 1.15rem;
+    min-height: 94px;
+  }
+  .hero-line-card strong {
+    display: block;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.9rem;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.2rem;
+  }
+  .hero-line-card span {
+    color: var(--muted);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .stats {
+    padding: 5rem 5vw;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--ash);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .stat-item {
+    padding: 2.5rem 2rem;
+    border-right: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-item::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--fire);
+    transition: width 0.55s ease;
+  }
+  .stat-item:hover::before { width: 100%; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4.5rem;
+    line-height: 1;
+  }
+  .stat-num sup {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.1rem;
+    color: var(--fire);
+    font-weight: 300;
+  }
+  .stat-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.5rem;
+  }
+
+  .programs, .trainers, .membership {
+    padding: 5.4rem 5vw;
+    background: var(--char);
+  }
+  .manifesto, .testimonials {
+    background: var(--ash);
+    padding: 6.4rem 5vw;
+  }
+
+  .section-header {
+    margin-bottom: 2.2rem;
+  }
+  .programs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+  .program-card {
+    position: relative;
+    min-height: 330px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.015));
+    border: 1px solid var(--border);
+    overflow: hidden;
+    cursor: none;
+    padding: 1.6rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .program-card-bg {
+    position: absolute;
+    inset: 0;
+    transition: transform 0.55s ease;
+    opacity: 0.92;
+  }
+  .program-card:hover .program-card-bg { transform: scale(1.05); }
+  .program-card-gradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(9,8,7,0.12) 0%, rgba(9,8,7,0.78) 55%, rgba(9,8,7,0.95) 100%);
+  }
+  .program-card-content {
+    position: absolute;
+    inset: auto 1.6rem 1.4rem 1.6rem;
+    z-index: 2;
+  }
+  .program-tag {
+    display: inline-block;
+    padding: 0.35rem 0.85rem;
+    margin-bottom: 0.9rem;
+    background: rgba(201,107,44,0.15);
+    border: 1px solid rgba(201,107,44,0.28);
+    color: var(--fire);
+    font-size: 0.58rem;
+  }
+  .program-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.2rem, 4vw, 3rem);
+    line-height: 1;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.65rem;
+    max-width: 10ch;
+  }
+  .program-desc {
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: rgba(241,234,223,0.78);
+    margin-bottom: 1.1rem;
+    max-width: 30ch;
+    opacity: 1;
+    transform: none;
+  }
+  .program-arrow {
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(255,255,255,0.18);
+    display: grid;
+    place-items: center;
+    color: var(--bone);
+    text-decoration: none;
+    opacity: 1;
+    transform: none;
+    transition: all 0.25s ease;
+  }
+  .program-card:hover .program-arrow { background: var(--fire); border-color: var(--fire); }
+
+  .prog-1 { background: linear-gradient(135deg, #1a0a00 0%, #3d1500 40%, #0a0500 100%); }
+  .prog-1::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 60% 40%, rgba(201,107,44,0.15) 0%, transparent 60%); }
+  .prog-2 { background: linear-gradient(135deg, #000d1a 0%, #001a33 40%, #000a14 100%); }
+  .prog-2::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 40% 30%, rgba(0,100,255,0.1) 0%, transparent 60%); }
+  .prog-3 { background: linear-gradient(135deg, #0d0a00 0%, #2a2000 40%, #080600 100%); }
+  .prog-3::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, rgba(201,148,58,0.12) 0%, transparent 60%); }
+  .prog-4 { background: linear-gradient(135deg, #0d001a 0%, #1a0033 40%, #060012 100%); }
+  .prog-4::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, rgba(140,0,255,0.1) 0%, transparent 60%); }
+  .prog-5 { background: linear-gradient(135deg, #001a0d 0%, #002a14 40%, #000f07 100%); }
+  .prog-5::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, rgba(0,200,100,0.08) 0%, transparent 60%); }
+  .prog-6 { background: linear-gradient(135deg, #1a0000 0%, #330808 40%, #0a0000 100%); }
+  .prog-6::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, rgba(201,107,44,0.12) 0%, transparent 60%); }
+
+  .manifesto {
+    display: grid;
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: 4.5vw;
+    align-items: start;
+    position: relative;
+    overflow: hidden;
+  }
+  .manifesto::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 40%;
+    height: 3px;
+    background: linear-gradient(to right, var(--fire), transparent);
+  }
+  .manifesto-visual {
+    position: relative;
+  }
+  .manifesto-img-frame {
+    min-height: 560px;
+    overflow: hidden;
+    background: var(--char);
+    position: relative;
+    padding: 1.75rem 1.5rem;
+    display: flex;
+    align-items: flex-start;
+  }
+  .manifesto-img-inner {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 18% 20%, rgba(255,120,18,0.18), transparent 28%),
+      radial-gradient(circle at 72% 78%, rgba(201,152,66,0.16), transparent 30%),
+      linear-gradient(160deg, #1a0800 0%, #3b1400 42%, #0a0400 100%);
+  }
+  .manifesto-img-inner::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(255,255,255,0.03), transparent 26%),
+      radial-gradient(ellipse at 50% 60%, rgba(201,107,44,0.18) 0%, transparent 70%);
+  }
+  .manifesto-badge {
+    position: absolute;
+    right: -1rem;
+    bottom: -1rem;
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: var(--fire);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    animation: rotateBadge 12s linear infinite;
+  }
+  .manifesto-badge-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: rotateBadgeInner 12s linear infinite;
+  }
+  .manifesto-badge-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem;
+    line-height: 1;
+  }
+  .manifesto-badge-text {
+    font-size: 0.58rem;
+    letter-spacing: 0.18em;
+    line-height: 1.3;
+  }
+  .manifesto-accent-line {
+    position: absolute;
+    top: 1.6rem;
+    left: -1.2rem;
+    width: 3px;
+    height: 64%;
+    background: linear-gradient(to bottom, var(--fire), transparent);
+  }
+  .manifesto-frame-copy {
+    position: absolute;
+    inset: 1.2rem 1.2rem auto 1.2rem;
+    z-index: 2;
+    display: grid;
+    gap: 1rem;
+  }
+  .frame-pill {
+    display: inline-flex;
+    align-self: flex-start;
+    padding: 0.35rem 0.8rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.16);
+    color: var(--bone);
+    font-size: 0.62rem;
+  }
+  .frame-big {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4.5rem, 7vw, 6.8rem);
+    line-height: 0.84;
+    letter-spacing: 0.02em;
+    max-width: 3.2ch;
+  }
+  .frame-list {
+    position: absolute;
+    left: 1.2rem;
+    right: 1.2rem;
+    bottom: 1.2rem;
+    z-index: 2;
+    display: grid;
+    gap: 0.55rem;
+  }
+  .frame-list-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 0.7rem;
+    border-top: 1px solid rgba(255,255,255,0.12);
+    font-size: 0.72rem;
+    color: rgba(241,234,223,0.8);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .frame-list-item span:last-child { color: var(--gold-light); }
+  .manifesto-copy {
+    position: relative;
+    padding-top: 1.8rem;
+    min-height: 560px;
+  }
+  .manifesto-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-bottom: 1.2rem;
+  }
+  .manifesto-eyebrow-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--fire);
+  }
+  .manifesto-eyebrow-text {
+    font-size: 0.68rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--fire);
+  }
+  .manifesto-headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4.4rem, 8vw, 8.2rem);
+    line-height: 0.86;
+    letter-spacing: 0.03em;
+    max-width: 6.5ch;
+  }
+  .manifesto-headline .mono {
+    display: block;
+    color: var(--bone);
+  }
+  .manifesto-headline .script {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--gold-light);
+    font-size: 0.72em;
+    margin-top: 0.12em;
+    letter-spacing: 0;
+  }
+  .manifesto-dots {
+    position: absolute;
+    left: -1.2rem;
+    top: 7.4rem;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--fire);
+    box-shadow: 112px -28px 0 0 var(--fire), 236px 26px 0 0 rgba(255,255,255,0.14);
+  }
+  .manifesto-copy-body {
+    margin-top: 3rem;
+    max-width: 56ch;
+    color: rgba(241,234,223,0.66);
+    font-size: 0.98rem;
+    line-height: 1.95;
+    display: grid;
+    gap: 1.2rem;
+  }
+  .manifesto-body {
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.9;
+    margin-bottom: 1.5rem;
+  }
+  .manifesto-body strong { color: var(--bone); font-weight: 500; }
+  .manifesto-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.45rem;
+    color: var(--gold-light);
+    line-height: 1.55;
+    border-left: 2px solid var(--fire);
+    padding-left: 1.4rem;
+    margin: 2.4rem 0;
+  }
+
+  .trainers-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.2rem;
+    gap: 1.5rem;
+  }
+  .trainers-note {
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    max-width: 24ch;
+    text-align: right;
+  }
+  .trainers-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+  .trainer-card {
+    background: #050403;
+    overflow: hidden;
+    cursor: none;
+    min-height: 480px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .trainer-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 30px 55px rgba(0,0,0,0.35);
+  }
+  .trainer-photo {
+    position: relative;
+    flex: 0 0 46%;
+    min-height: 200px;
+    overflow: hidden;
+  }
+  .trainer-photo-bg {
+    position: absolute;
+    inset: 0;
+    transition: transform 0.45s ease;
+  }
+  .trainer-card:hover .trainer-photo-bg { transform: scale(1.04); }
+  .t1-bg {
+    background:
+      radial-gradient(circle at 35% 22%, rgba(223,148,72,0.22) 0%, transparent 38%),
+      linear-gradient(180deg, #341800 0%, #1d0d00 48%, #050403 100%);
+  }
+  .t2-bg {
+    background:
+      radial-gradient(circle at 58% 24%, rgba(64,127,255,0.16) 0%, transparent 40%),
+      linear-gradient(180deg, #08213d 0%, #041423 48%, #050403 100%);
+  }
+  .t3-bg {
+    background:
+      radial-gradient(circle at 45% 24%, rgba(142,47,255,0.18) 0%, transparent 40%),
+      linear-gradient(180deg, #241042 0%, #130722 48%, #050403 100%);
+  }
+  .t4-bg {
+    background:
+      radial-gradient(circle at 52% 24%, rgba(40,170,108,0.16) 0%, transparent 40%),
+      linear-gradient(180deg, #103a26 0%, #071d13 48%, #050403 100%);
+  }
+  .trainer-photo-gradient {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(6,5,4,0.1) 0%, rgba(6,5,4,0.22) 40%, rgba(6,5,4,0.9) 100%),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 100%);
+    pointer-events: none;
+  }
+  .trainer-photo-dot {
+    position: absolute;
+    top: 52%;
+    right: 2.2rem;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--fire);
+    z-index: 2;
+  }
+  .trainer-photo-ring {
+    position: absolute;
+    top: calc(52% - 18px);
+    right: 1.2rem;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(223,148,72,0.8);
+    z-index: 2;
+  }
+  .trainer-info {
+    padding: 0.9rem 0.95rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.42rem;
+    min-height: 140px;
+    background: linear-gradient(180deg, rgba(9,8,7,0.96), #050403);
+  }
+  .trainer-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(1.08rem, 1.7vw, 1.35rem);
+    letter-spacing: 0.06em;
+    line-height: 0.96;
+    margin-bottom: 0.1rem;
+  }
+  .trainer-fullname {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(0.9rem, 1.3vw, 1.05rem);
+    line-height: 1;
+    letter-spacing: 0.08em;
+    color: rgba(240,236,228,0.92);
+    margin-top: 0.05rem;
+  }
+  .trainer-specialty {
+    font-size: 0.5rem;
+    color: var(--fire);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.2rem;
+  }
+  .trainer-divider {
+    height: 1px;
+    background: var(--border);
+    margin-top: 0.05rem;
+  }
+  .trainer-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+    margin-top: auto;
+    padding-top: 0.7rem;
+    border-top: 1px solid rgba(255,255,255,0.12);
+  }
+  .trainer-stat {
+    display: grid;
+    gap: 0.25rem;
+  }
+  .trainer-stat-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    line-height: 0.92;
+    color: var(--gold-light);
+  }
+  .trainer-stat-key {
+    font-size: 0.5rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .testimonials {
+    position: relative;
+    overflow: hidden;
+  }
+  .testimonials::after {
+    content: '"';
+    position: absolute;
+    top: -2rem;
+    right: 2vw;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30vw;
+    color: rgba(201,107,44,0.04);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    margin-top: 4rem;
+  }
+  .testi-card {
+    background: var(--char);
+    padding: 2.4rem;
+    border-top: 2px solid transparent;
+    transition: border-color 0.25s;
+  }
+  .testi-card:hover { border-color: var(--fire); }
+  .testi-stars {
+    display: flex;
+    gap: 3px;
+    margin-bottom: 1.4rem;
+    color: var(--gold);
+  }
+  .testi-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.12rem;
+    line-height: 1.7;
+    color: rgba(241,234,223,0.82);
+    margin-bottom: 1.8rem;
+  }
+  .testi-author {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .testi-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+  }
+  .av1 { background: rgba(201,107,44,0.15); color: var(--fire); border: 1px solid rgba(201,107,44,0.3); }
+  .av2 { background: rgba(201,152,66,0.15); color: var(--gold-light); border: 1px solid rgba(201,152,66,0.3); }
+  .av3 { background: rgba(223,148,72,0.15); color: var(--ember); border: 1px solid rgba(223,148,72,0.3); }
+  .testi-name { font-size: 0.88rem; font-weight: 500; }
+  .testi-meta { font-size: 0.68rem; color: var(--muted); margin-top: 0.2rem; }
+
+  .membership-header { text-align: center; margin-bottom: 5rem; }
+  .membership-header .section-eyebrow { justify-content: center; }
+  .membership-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+  }
+  .plan-card {
+    background: var(--ash);
+    padding: 3rem 2.5rem;
+    position: relative;
+    transition: transform 0.25s ease;
+  }
+  .plan-card:hover { transform: translateY(-4px); }
+  .plan-card.featured {
+    background: var(--fire);
+    color: var(--bone);
+  }
+  .plan-card.featured .plan-price-sub, .plan-card.featured .plan-feature { color: rgba(241,234,223,0.72); }
+  .plan-card.featured .plan-divider { background: rgba(241,234,223,0.22); }
+  .plan-tag {
+    display: inline-block;
+    padding: 0.3rem 0.9rem;
+    margin-bottom: 1.8rem;
+    background: rgba(201,107,44,0.15);
+    border: 1px solid rgba(201,107,44,0.3);
+    color: var(--fire);
+    font-size: 0.62rem;
+  }
+  .plan-card.featured .plan-tag {
+    background: rgba(255,255,255,0.14);
+    border-color: rgba(255,255,255,0.3);
+    color: var(--bone);
+  }
+  .plan-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.5rem;
+  }
+  .plan-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4.5rem;
+    line-height: 1;
+    display: flex;
+    align-items: baseline;
+    gap: 0.08em;
+    margin-bottom: 0.3rem;
+  }
+  .plan-price-cur { font-size: 1.8rem; color: var(--gold-light); }
+  .plan-card.featured .plan-price-cur { color: rgba(255,255,255,0.76); }
+  .plan-price-sub {
+    font-size: 0.68rem;
+    color: var(--muted);
+    margin-bottom: 1.8rem;
+  }
+  .plan-divider {
+    height: 1px;
+    background: var(--border);
+    margin-bottom: 1.8rem;
+  }
+  .plan-features { list-style: none; margin-bottom: 2.2rem; }
+  .plan-feature {
+    font-size: 0.84rem;
+    color: var(--muted);
+    padding: 0.6rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .plan-feature::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--fire);
+    flex: none;
+  }
+  .plan-btn {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    padding: 1rem;
+    font-size: 0.68rem;
+    transition: all 0.25s ease;
+    clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+  }
+  .plan-btn-outline {
+    color: var(--fire);
+    border: 1px solid rgba(201,107,44,0.35);
+  }
+  .plan-btn-outline:hover { background: var(--fire); color: var(--bone); }
+  .plan-btn-solid {
+    background: var(--bone);
+    color: var(--char);
+    font-weight: 500;
+  }
+  .plan-btn-solid:hover { background: var(--gold-light); }
+
+  .cta-banner {
+    padding: 7rem 5vw;
+    background: var(--fire);
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+  .cta-banner::before {
+    content: 'IGNITE';
+    position: absolute;
+    inset: 50% auto auto 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 25vw;
+    color: rgba(0,0,0,0.08);
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .cta-banner .section-title { color: var(--bone); font-size: clamp(3rem, 8vw, 7rem); position: relative; }
+  .cta-banner p {
+    margin: 1.4rem auto 2.5rem;
+    max-width: 520px;
+    color: rgba(241,234,223,0.8);
+    line-height: 1.8;
+    position: relative;
+  }
+
+  footer {
+    background: var(--smoke);
+    padding: 5rem 5vw 2.5rem;
+    border-top: 1px solid var(--border);
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 4rem;
+  }
+  .footer-brand .nav-logo { display: inline-block; margin-bottom: 1rem; font-size: 2.2rem; }
+  .footer-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 1.8rem;
+  }
+  .footer-social { display: flex; gap: 0.8rem; }
+  .social-btn {
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--border);
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+    text-decoration: none;
+    transition: all 0.25s ease;
+    font-size: 0.75rem;
+  }
+  .social-btn:hover { border-color: var(--fire); color: var(--fire); }
+  .footer-col h4 {
+    font-size: 0.68rem;
+    color: var(--bone);
+    margin-bottom: 1.3rem;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 0.8rem; }
+  .footer-col a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.84rem;
+    transition: color 0.25s;
+  }
+  .footer-col a:hover { color: var(--fire); }
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 2rem;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: center;
+  }
+  .footer-copy { font-size: 0.7rem; color: var(--muted); }
+
+  .contact-band {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: var(--border);
+    margin-top: 1.5px;
+  }
+  .contact-card {
+    background: var(--char);
+    padding: 2rem;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+  .contact-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255,255,255,0.16);
+    color: var(--gold-light);
+    flex: none;
+  }
+  .contact-icon svg {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .contact-card strong { display: block; margin-bottom: 0.25rem; }
+  .contact-card span { color: var(--muted); font-size: 0.9rem; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes scrollPulse { 0%,100% { opacity: 1; transform: scaleY(1); } 50% { opacity: 0.4; transform: scaleY(0.6); } }
+  @keyframes rotateBadge { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes rotateBadgeInner { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
+
+  @media (max-width: 1100px) {
+    .programs-grid, .trainers-grid, .membership-grid, .testimonials-grid, .footer-top, .contact-band, .stats, .manifesto {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .manifesto { gap: 3rem; }
+  }
+
+  @media (max-width: 840px) {
+    body { cursor: auto; }
+    .cursor, .cursor-ring, .hero-bg-text { display: none !important; }
+    nav { padding: 1.1rem 5vw; }
+    .nav-links, .nav-cta { display: none; }
+    .menu-btn { display: inline-flex; }
+    .nav-open .nav-links {
+      display: grid;
+      position: absolute;
+      top: 78px;
+      left: 5vw;
+      right: 5vw;
+      gap: 1rem;
+      padding: 1rem;
+      background: rgba(10,9,8,0.96);
+      border: 1px solid var(--border);
+    }
+    .nav-open .nav-cta {
+      display: inline-flex;
+      position: absolute;
+      top: calc(78px + 3.8rem);
+      left: 5vw;
+    }
+    .hero { padding-top: 7rem; min-height: auto; }
+    .hero-title { font-size: clamp(4.5rem, 18vw, 8rem); }
+    .hero-content { max-width: none; }
+    .hero-actions { gap: 0.8rem 1rem; }
+    .hero-line { grid-template-columns: 1fr; }
+    .hero-scroll { display: none; }
+    .stats, .programs-grid, .manifesto, .trainers-grid, .testimonials-grid, .membership-grid, .footer-top, .contact-band {
+      grid-template-columns: 1fr;
+    }
+    .stat-item, .contact-card { border-right: none; }
+    .section-title { font-size: clamp(2.6rem, 16vw, 5rem); }
+    .hero-sub { max-width: none; }
+    .trainers-header { align-items: flex-start; flex-direction: column; }
+    .trainers-note { text-align: left; }
+    .manifesto { gap: 2.5rem; }
+    .manifesto-img-frame { min-height: 380px; }
+    .manifesto-copy { min-height: auto; padding-top: 0; }
+    .manifesto-headline { max-width: none; font-size: clamp(3.2rem, 18vw, 5.4rem); }
+    .manifesto-dots { top: 5.6rem; left: 0; box-shadow: 88px -20px 0 0 var(--fire), 188px 18px 0 0 rgba(255,255,255,0.14); }
+    .footer-bottom { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<nav id="navbar">
+  <a href="#top" class="nav-logo">FLARE<span>.</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#trainers">Trainers</a></li>
+    <li><a href="#membership">Membership</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#membership" class="nav-cta">Join Now</a>
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 7h16"></path>
+      <path d="M4 12h16"></path>
+      <path d="M4 17h16"></path>
+    </svg>
+  </button>
+</nav>
+
+<main id="top">
+  <section class="hero">
+    <canvas id="particles"></canvas>
+    <div class="hero-bg-text" aria-hidden="true">FLARE</div>
+      <div class="hero-content">
+      <div class="hero-eyebrow">
+        <div class="hero-eyebrow-line"></div>
+        <span class="hero-eyebrow-text">Premium Fitness . Prabhat Road, Pune</span>
+      </div>
+      <h1 class="hero-title">
+        <span class="fire-word">FLARE</span><br>
+        <span class="outline-word">GYM</span>
+      </h1>
+      <p class="hero-sub">
+        Private-club training for people who want more than a workout. Strength, conditioning, combat, mobility, and coaching shaped around serious results.
+      </p>
+      <div class="hero-actions">
+        <a href="tel:9876575756" class="btn-primary">Start Your Journey</a>
+        <a href="#programs" class="btn-ghost">
+          <div class="btn-ghost-icon">-></div>
+          Explore Programs
+        </a>
+      </div>
+      <div class="hero-line reveal" style="transition-delay:0.15s">
+        <div class="hero-line-card">
+          <strong>01</strong>
+          <span>Strength floor</span>
+        </div>
+        <div class="hero-line-card">
+          <strong>02</strong>
+          <span>Private coaching</span>
+        </div>
+        <div class="hero-line-card">
+          <strong>03</strong>
+          <span>Recovery and mobility</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll" aria-hidden="true">
+      <div class="hero-scroll-line"></div>
+      <span class="hero-scroll-text">Scroll</span>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="stat-item reveal">
+      <div class="stat-num"><span class="count" data-target="12">0</span><sup>K+</sup></div>
+      <div class="stat-label">Members Strong</div>
+    </div>
+    <div class="stat-item reveal" style="transition-delay:0.1s">
+      <div class="stat-num"><span class="count" data-target="48">0</span><sup>+</sup></div>
+      <div class="stat-label">Elite Trainers</div>
+    </div>
+    <div class="stat-item reveal" style="transition-delay:0.2s">
+      <div class="stat-num"><span class="count" data-target="96">0</span><sup>%</sup></div>
+      <div class="stat-label">Goal Achievement Rate</div>
+    </div>
+    <div class="stat-item reveal" style="transition-delay:0.3s">
+      <div class="stat-num"><span class="count" data-target="7">0</span></div>
+      <div class="stat-label">Days a Week Open</div>
+    </div>
+  </section>
+
+  <section class="programs" id="programs">
+    <div class="section-header reveal">
+      <div class="section-eyebrow"><div class="section-eyebrow-dot"></div><span class="section-eyebrow-text">What We Offer</span></div>
+      <h2 class="section-title">Training<br><span class="italic">Programs</span></h2>
+      <p class="manifesto-body" style="max-width: 560px; margin-top: 1.2rem;">
+        Everything in this section is now meant to be read immediately. Each program card shows its title, category, and summary without relying on hover.
+      </p>
+    </div>
+    <div class="hero-line reveal" style="margin-bottom: 1.25rem; transition-delay:0.08s;">
+      <div class="hero-line-card">
+        <strong>06</strong>
+        <span>Core programs</span>
+      </div>
+      <div class="hero-line-card">
+        <strong>24/7</strong>
+        <span>Training mindset</span>
+      </div>
+      <div class="hero-line-card">
+        <strong>100%</strong>
+        <span>Text visible at all times</span>
+      </div>
+    </div>
+    <div class="programs-grid">
+      <article class="program-card reveal">
+        <div class="program-card-bg prog-1"></div>
+        <div class="program-card-gradient"></div>
+        <div class="program-card-content">
+          <span class="program-tag">Strength</span>
+          <div class="program-name">Power Forge</div>
+          <p class="program-desc">Progressive overload systems designed to build real strength without the fluff.</p>
+          <a href="tel:9876575756" class="program-arrow">-></a>
+        </div>
+      </article>
+      <article class="program-card reveal" style="transition-delay:0.1s">
+        <div class="program-card-bg prog-2"></div>
+        <div class="program-card-gradient"></div>
+        <div class="program-card-content">
+          <span class="program-tag">Cardio</span>
+          <div class="program-name">Velocity</div>
+          <p class="program-desc">High-performance conditioning to lift endurance, pace, and recovery.</p>
+          <a href="tel:9876575756" class="program-arrow">-></a>
+        </div>
+      </article>
+      <article class="program-card reveal" style="transition-delay:0.2s">
+        <div class="program-card-bg prog-3"></div>
+        <div class="program-card-gradient"></div>
+        <div class="program-card-content">
+          <span class="program-tag">Combat</span>
+          <div class="program-name">Iron Fist</div>
+          <p class="program-desc">Boxing and combat fundamentals turned into an intense training format.</p>
+          <a href="tel:9876575756" class="program-arrow">-></a>
+        </div>
+      </article>
+      <article class="program-card reveal" style="transition-delay:0.1s">
+        <div class="program-card-bg prog-4"></div>
+        <div class="program-card-gradient"></div>
+        <div class="program-card-content">
+          <span class="program-tag">Recovery</span>
+          <div class="program-name">Flux</div>
+          <p class="program-desc">Mobility and flexibility work that keeps performance sustainable.</p>
+          <a href="tel:9876575756" class="program-arrow">-></a>
+        </div>
+      </article>
+      <article class="program-card reveal" style="transition-delay:0.2s">
+        <div class="program-card-bg prog-5"></div>
+        <div class="program-card-gradient"></div>
+        <div class="program-card-content">
+          <span class="program-tag">Metabolic</span>
+          <div class="program-name">Ignite HIIT</div>
+          <p class="program-desc">Short-form conditioning that keeps burning long after the session ends.</p>
+          <a href="tel:9876575756" class="program-arrow">-></a>
+        </div>
+      </article>
+      <article class="program-card reveal" style="transition-delay:0.3s">
+        <div class="program-card-bg prog-6"></div>
+        <div class="program-card-gradient"></div>
+        <div class="program-card-content">
+          <span class="program-tag">Personal</span>
+          <div class="program-name">1-on-1 Elite</div>
+          <p class="program-desc">Bespoke coaching, nutrition, and accountability for real momentum.</p>
+          <a href="tel:9876575756" class="program-arrow">-></a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="manifesto" id="about">
+    <div class="manifesto-visual reveal">
+      <div class="manifesto-accent-line"></div>
+      <div class="manifesto-img-frame">
+        <div class="manifesto-img-inner"></div>
+        <div class="manifesto-frame-copy">
+          <div class="frame-pill">Private club floor</div>
+          <div class="frame-big">POWER. FOCUS. CONTROL.</div>
+        </div>
+        <div class="frame-list">
+          <div class="frame-list-item"><span>Training lanes</span><span>Dedicated</span></div>
+          <div class="frame-list-item"><span>Lighting</span><span>Cinematic</span></div>
+          <div class="frame-list-item"><span>Coaching</span><span>1-on-1</span></div>
+        </div>
+      </div>
+      <div class="manifesto-badge">
+        <div class="manifesto-badge-inner">
+          <span class="manifesto-badge-num">7</span>
+          <span class="manifesto-badge-text">YEARS OF<br>EXCELLENCE</span>
+        </div>
+      </div>
+    </div>
+    <div class="manifesto-copy reveal" style="transition-delay:0.2s">
+      <div class="manifesto-eyebrow">
+        <div class="manifesto-eyebrow-dot"></div>
+        <span class="manifesto-eyebrow-text">Our Philosophy</span>
+      </div>
+      <div class="manifesto-dots" aria-hidden="true"></div>
+      <h2 class="manifesto-headline">
+        <span class="mono">More Than A</span>
+        <span class="script">Gym.</span>
+      </h2>
+      <div class="manifesto-copy-body">
+        <p>
+          FLARE GYM was built on one conviction: ordinary gyms produce ordinary results. We created a training ecosystem where science meets discipline, and where your ceiling is constantly being raised.
+        </p>
+        <p>
+          Every program, every piece of equipment, every coach is here to push you beyond what you thought possible. We do not count reps. We count transformations.
+        </p>
+      </div>
+      <blockquote class="manifesto-quote">The fire you ignite here will follow you everywhere you go.</blockquote>
+      <a href="#membership" class="btn-primary">Become a Member</a>
+    </div>
+  </section>
+
+  <section class="trainers" id="trainers">
+    <div class="trainers-header reveal">
+      <div class="section-eyebrow"><div class="section-eyebrow-dot"></div><span class="section-eyebrow-text">The Team</span></div>
+      <div class="trainers-note">Four specialist coaches shaping the FLARE training floor.</div>
+    </div>
+    <div class="trainers-grid reveal" style="transition-delay:0.2s">
+      <article class="trainer-card">
+        <div class="trainer-photo">
+          <div class="trainer-photo-bg t1-bg"></div>
+          <div class="trainer-photo-gradient"></div>
+          <div class="trainer-photo-dot" aria-hidden="true"></div>
+          <div class="trainer-photo-ring" aria-hidden="true"></div>
+        </div>
+        <div class="trainer-info">
+          <div class="trainer-name">MARCUS</div>
+          <div class="trainer-fullname">Marcus Reeve</div>
+          <div class="trainer-specialty">Strength and Power</div>
+          <div class="trainer-divider"></div>
+          <div class="trainer-stats">
+            <div class="trainer-stat"><div class="trainer-stat-val">12</div><div class="trainer-stat-key">Years Exp.</div></div>
+            <div class="trainer-stat"><div class="trainer-stat-val">340+</div><div class="trainer-stat-key">Clients</div></div>
+          </div>
+        </div>
+      </article>
+      <article class="trainer-card">
+        <div class="trainer-photo">
+          <div class="trainer-photo-bg t2-bg"></div>
+          <div class="trainer-photo-gradient"></div>
+          <div class="trainer-photo-dot" aria-hidden="true"></div>
+          <div class="trainer-photo-ring" aria-hidden="true"></div>
+        </div>
+        <div class="trainer-info">
+          <div class="trainer-name">AISHA</div>
+          <div class="trainer-fullname">Aisha Kone</div>
+          <div class="trainer-specialty">HIIT and Metabolic</div>
+          <div class="trainer-divider"></div>
+          <div class="trainer-stats">
+            <div class="trainer-stat"><div class="trainer-stat-val">8</div><div class="trainer-stat-key">Years Exp.</div></div>
+            <div class="trainer-stat"><div class="trainer-stat-val">210+</div><div class="trainer-stat-key">Clients</div></div>
+          </div>
+        </div>
+      </article>
+      <article class="trainer-card">
+        <div class="trainer-photo">
+          <div class="trainer-photo-bg t3-bg"></div>
+          <div class="trainer-photo-gradient"></div>
+          <div class="trainer-photo-dot" aria-hidden="true"></div>
+          <div class="trainer-photo-ring" aria-hidden="true"></div>
+        </div>
+        <div class="trainer-info">
+          <div class="trainer-name">DANTE</div>
+          <div class="trainer-fullname">Dante Cruz</div>
+          <div class="trainer-specialty">Combat Sports</div>
+          <div class="trainer-divider"></div>
+          <div class="trainer-stats">
+            <div class="trainer-stat"><div class="trainer-stat-val">15</div><div class="trainer-stat-key">Years Exp.</div></div>
+            <div class="trainer-stat"><div class="trainer-stat-val">180+</div><div class="trainer-stat-key">Clients</div></div>
+          </div>
+        </div>
+      </article>
+      <article class="trainer-card">
+        <div class="trainer-photo">
+          <div class="trainer-photo-bg t4-bg"></div>
+          <div class="trainer-photo-gradient"></div>
+          <div class="trainer-photo-dot" aria-hidden="true"></div>
+          <div class="trainer-photo-ring" aria-hidden="true"></div>
+        </div>
+        <div class="trainer-info">
+          <div class="trainer-name">LEILA</div>
+          <div class="trainer-fullname">Leila Voss</div>
+          <div class="trainer-specialty">Mobility and Recovery</div>
+          <div class="trainer-divider"></div>
+          <div class="trainer-stats">
+            <div class="trainer-stat"><div class="trainer-stat-val">9</div><div class="trainer-stat-key">Years Exp.</div></div>
+            <div class="trainer-stat"><div class="trainer-stat-val">290+</div><div class="trainer-stat-key">Clients</div></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="testimonials">
+    <div class="section-header reveal" style="max-width: 520px;">
+      <div class="section-eyebrow"><div class="section-eyebrow-dot"></div><span class="section-eyebrow-text">Results</span></div>
+      <h2 class="section-title">What Members<br><span class="italic">Say</span></h2>
+    </div>
+    <div class="testimonials-grid">
+      <article class="testi-card reveal">
+        <div class="testi-stars">*****</div>
+        <p class="testi-text">Flare did not just change my body - it changed how I approach every challenge. The environment is serious, polished, and motivating.</p>
+        <div class="testi-author">
+          <div class="testi-avatar av1">RK</div>
+          <div>
+            <div class="testi-name">Rahul Kapoor</div>
+            <div class="testi-meta">Power Forge Member . 6 months</div>
+          </div>
+        </div>
+      </article>
+      <article class="testi-card reveal" style="transition-delay:0.15s">
+        <div class="testi-stars">*****</div>
+        <p class="testi-text">The trainers are on another level. My program feels tailored, focused, and built around actual progress.</p>
+        <div class="testi-author">
+          <div class="testi-avatar av2">PT</div>
+          <div>
+            <div class="testi-name">Priya Tiwari</div>
+            <div class="testi-meta">1-on-1 Elite Member . 8 months</div>
+          </div>
+        </div>
+      </article>
+      <article class="testi-card reveal" style="transition-delay:0.3s">
+        <div class="testi-stars">*****</div>
+        <p class="testi-text">Ignite HIIT is worth every rupee. The energy, the coaching, and the atmosphere are the reason I keep coming back.</p>
+        <div class="testi-author">
+          <div class="testi-avatar av3">AM</div>
+          <div>
+            <div class="testi-name">Arjun Mehta</div>
+            <div class="testi-meta">Ignite HIIT Member . 4 months</div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="membership" id="membership">
+    <div class="membership-header reveal">
+      <div class="section-eyebrow"><div class="section-eyebrow-dot"></div><span class="section-eyebrow-text">Plans and Pricing</span></div>
+      <h2 class="section-title">Choose Your<br><span class="italic">Flame</span></h2>
+    </div>
+    <div class="membership-grid">
+      <article class="plan-card reveal">
+        <div class="plan-tag">Spark</div>
+        <div class="plan-name">Starter</div>
+        <div class="plan-price"><span class="plan-price-cur">Rs</span>2,499</div>
+        <div class="plan-price-sub">per month</div>
+        <div class="plan-divider"></div>
+        <ul class="plan-features">
+          <li class="plan-feature">Access to all floor equipment</li>
+          <li class="plan-feature">2 group classes per week</li>
+          <li class="plan-feature">Fitness assessment</li>
+          <li class="plan-feature">Locker room access</li>
+          <li class="plan-feature">App tracking included</li>
+        </ul>
+        <a href="tel:9876575756" class="plan-btn plan-btn-outline">Get Started</a>
+      </article>
+      <article class="plan-card featured reveal" style="transition-delay:0.15s">
+        <div class="plan-tag">Most Popular</div>
+        <div class="plan-name">Inferno</div>
+        <div class="plan-price"><span class="plan-price-cur">Rs</span>4,999</div>
+        <div class="plan-price-sub">per month</div>
+        <div class="plan-divider"></div>
+        <ul class="plan-features">
+          <li class="plan-feature">Unlimited floor access</li>
+          <li class="plan-feature">Unlimited group classes</li>
+          <li class="plan-feature">Monthly trainer check-in</li>
+          <li class="plan-feature">Body composition scan</li>
+          <li class="plan-feature">Priority booking</li>
+        </ul>
+        <a href="tel:9876575756" class="plan-btn plan-btn-solid">Join Now</a>
+      </article>
+      <article class="plan-card reveal" style="transition-delay:0.3s">
+        <div class="plan-tag">Crown</div>
+        <div class="plan-name">Elite</div>
+        <div class="plan-price"><span class="plan-price-cur">Rs</span>9,999</div>
+        <div class="plan-price-sub">per month</div>
+        <div class="plan-divider"></div>
+        <ul class="plan-features">
+          <li class="plan-feature">Unlimited gym and classes</li>
+          <li class="plan-feature">2 personal training sessions</li>
+          <li class="plan-feature">Nutrition guidance</li>
+          <li class="plan-feature">Recovery session access</li>
+          <li class="plan-feature">Concierge support</li>
+        </ul>
+        <a href="tel:9876575756" class="plan-btn plan-btn-outline">Talk to Us</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="contact-band" id="contact">
+    <div class="contact-card reveal">
+      <div class="contact-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M7 4h3l2 5-2 1c1 3 3 5 6 6l1-2 5 2v3a2 2 0 0 1-2 2C11.8 21 3 12.2 3 6a2 2 0 0 1 2-2h2z"></path></svg>
+      </div>
+      <div>
+        <strong>Phone</strong>
+        <span><a href="tel:9876575756">9876575756</a></span>
+      </div>
+    </div>
+    <div class="contact-card reveal" style="transition-delay:0.1s">
+      <div class="contact-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 21s6-5.2 6-11a6 6 0 1 0-12 0c0 5.8 6 11 6 11z"></path><path d="M12 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"></path></svg>
+      </div>
+      <div>
+        <strong>Location</strong>
+        <span>Prabhat Road, Pune</span>
+      </div>
+    </div>
+    <div class="contact-card reveal" style="transition-delay:0.2s">
+      <div class="contact-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M4 12h4l2-4 4 8 2-4h4"></path></svg>
+      </div>
+      <div>
+        <strong>Best for</strong>
+        <span>Strength, conditioning, mobility, and serious personal training</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-banner">
+    <div class="section-title reveal">Ignite your next chapter.</div>
+    <p class="reveal" style="transition-delay:0.1s">
+      Come into a space designed to feel premium, focused, and unmistakably FLARE.
+      Call now to visit, ask about plans, or book your first walkthrough.
+    </p>
+    <a href="tel:9876575756" class="btn-dark reveal" style="transition-delay:0.2s">Call 9876575756</a>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand reveal">
+      <a href="#top" class="nav-logo">FLARE<span>.</span></a>
+      <p class="footer-tagline">
+        Private-club training on Prabhat Road, Pune. Strength, conditioning, combat, recovery, and coaching with a sharper point of view.
+      </p>
+      <div class="footer-social">
+        <a href="tel:9876575756" class="social-btn" aria-label="Call">Tel</a>
+        <a href="#contact" class="social-btn" aria-label="Location">Map</a>
+        <a href="#membership" class="social-btn" aria-label="Plans">Rs</a>
+      </div>
+    </div>
+    <div class="footer-col reveal" style="transition-delay:0.1s">
+      <h4>Programs</h4>
+      <ul>
+        <li><a href="#programs">Power Forge</a></li>
+        <li><a href="#programs">Velocity</a></li>
+        <li><a href="#programs">Iron Fist</a></li>
+        <li><a href="#programs">Ignite HIIT</a></li>
+        <li><a href="#programs">Flux</a></li>
+      </ul>
+    </div>
+    <div class="footer-col reveal" style="transition-delay:0.2s">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#about">About Flare</a></li>
+        <li><a href="#trainers">Trainers</a></li>
+        <li><a href="#membership">Membership</a></li>
+        <li><a href="#contact">Locations</a></li>
+      </ul>
+    </div>
+    <div class="footer-col reveal" style="transition-delay:0.3s">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:9876575756">9876575756</a></li>
+        <li><a href="#contact">Prabhat Road, Pune</a></li>
+        <li><a href="#membership">Join Now</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">Copyright 2026 FLARE GYM. All rights reserved.</span>
+    <span class="footer-copy">Privacy Policy - Terms of Service</span>
+  </div>
+</footer>
+
+<script>
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursor-ring');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', (e) => {
+    mx = e.clientX;
+    my = e.clientY;
+  });
+
+  function animCursor() {
+    if (cursor && ring) {
+      cursor.style.left = mx + 'px';
+      cursor.style.top = my + 'px';
+      rx += (mx - rx) * 0.12;
+      ry += (my - ry) * 0.12;
+      ring.style.left = rx + 'px';
+      ring.style.top = ry + 'px';
+    }
+    requestAnimationFrame(animCursor);
+  }
+  animCursor();
+
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach((el) => obs.observe(el));
+
+  function animateCount(el) {
+    const target = parseInt(el.dataset.target, 10);
+    const duration = 1800;
+    const start = performance.now();
+    function update(t) {
+      const progress = Math.min((t - start) / duration, 1);
+      const ease = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.floor(ease * target);
+      if (progress < 1) requestAnimationFrame(update);
+      else el.textContent = target;
+    }
+    requestAnimationFrame(update);
+  }
+  const counters = document.querySelectorAll('.count');
+  const countObs = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        animateCount(e.target);
+        countObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  counters.forEach((el) => countObs.observe(el));
+
+  const canvas = document.getElementById('particles');
+  const ctx = canvas.getContext('2d');
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const particles = [];
+  class Particle {
+    constructor() { this.reset(); }
+    reset() {
+      this.x = Math.random() * canvas.width;
+      this.y = canvas.height + 20;
+      this.vx = (Math.random() - 0.5) * 0.8;
+      this.vy = -(Math.random() * 1.5 + 0.5);
+      this.life = 0;
+      this.maxLife = Math.random() * 180 + 80;
+      this.size = Math.random() * 2.5 + 0.5;
+      this.hue = Math.random() * 30 + 10;
+    }
+    update() {
+      this.x += this.vx + Math.sin(this.life * 0.05) * 0.3;
+      this.y += this.vy;
+      this.life++;
+      if (this.life > this.maxLife) this.reset();
+    }
+    draw() {
+      const alpha = Math.sin((this.life / this.maxLife) * Math.PI) * 0.5;
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+      ctx.fillStyle = `hsla(${this.hue}, 100%, 60%, ${alpha})`;
+      ctx.fill();
+    }
+  }
+  for (let i = 0; i < 140; i++) {
+    const p = new Particle();
+    p.life = Math.random() * p.maxLife;
+    particles.push(p);
+  }
+  function renderParticles() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach((p) => {
+      p.update();
+      p.draw();
+    });
+    requestAnimationFrame(renderParticles);
+  }
+  renderParticles();
+
+  window.addEventListener('scroll', () => {
+    const bgText = document.querySelector('.hero-bg-text');
+    if (bgText) bgText.style.transform = `translateY(${window.scrollY * 0.2}px)`;
+  });
+
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.getElementById('navLinks');
+  menuBtn?.addEventListener('click', () => {
+    const open = document.body.classList.toggle('nav-open');
+    menuBtn.setAttribute('aria-expanded', String(open));
+  });
+  navLinks?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      document.body.classList.remove('nav-open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    });
+  });
+</script>
+</body>
+</html>
